@@ -195,17 +195,17 @@ export function PrivacyPolicyPage() {
             <section className="mb-8">
               <h2 className="text-2xl mb-4 flex items-center gap-4">
                 <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-100 to-blue-50 text-[#6B46FF] flex items-center justify-center text-xl font-black shadow-sm shrink-0">5</span>
-                Third-Party AI Services
+                AI Assistant
               </h2>
               <p className="text-gray-600 leading-relaxed mb-6">
-                Fovestta&apos;s in-app AI Assistant (HR Helpdesk) uses Anthropic&apos;s Claude, a third-party AI service, to understand your questions and generate responses. When you use this feature, we send Anthropic the text of your question along with relevant HR data needed to answer it — which may include your salary and payslip details, attendance records, leave balances and requests, reimbursement status, or employee directory information you search for. This data is used by Anthropic solely to generate a response to your query; Anthropic does not use this data to train its AI models.
+                If you use the in-app AI Assistant, your message and any HR data needed to answer it — such as salary and payslip details, attendance records, leave balance and requests, reimbursement status, or directory lookups you request — is sent to Anthropic PBC (&quot;Anthropic&quot;), a third-party AI provider, solely to generate a response. This data is not used by Anthropic to train its models.
               </p>
               <div className="flex items-start gap-4 p-5 rounded-2xl bg-purple-50 border border-purple-100">
                 <div className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 text-purple-500 mt-0.5">
                   <Bot className="w-4 h-4" />
                 </div>
                 <p className="text-gray-700 font-medium m-0">
-                  The AI Assistant is optional, and the app requests your explicit consent before sending any data to this service for the first time.
+                  You must explicitly consent before this feature can be used.
                 </p>
               </div>
             </section>
