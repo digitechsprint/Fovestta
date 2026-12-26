@@ -5,6 +5,7 @@ import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { FEATURES } from "@/lib/features-data";
 import { SOLUTIONS } from "@/lib/solutions-data";
 import { articlesData } from "@/lib/blog-data";
+import { LANDING_PAGES } from "@/lib/landing-pages-data";
 
 export const SEO_CACHE_TAG = "seo-settings";
 
@@ -42,6 +43,12 @@ export const SEO_PAGES: SeoDefault[] = [
   { path: "/payroll-calculator", label: "Payroll Calculator", title: "Payroll Cost Calculator | Fovestta™", description: "Estimate your payroll costs and savings with Fovestta™." },
   { path: "/compliance-scorecard", label: "Compliance Scorecard", title: "Compliance Scorecard | Fovestta™", description: "Assess your company's HR and payroll compliance health." },
   { path: "/checkout", label: "Checkout", title: "Checkout | Fovestta™", description: "Complete your Fovestta™ subscription." },
+  ...LANDING_PAGES.map((p) => ({
+    path: p.path,
+    label: p.label,
+    title: p.seoTitle,
+    description: p.seoDescription,
+  })),
   ...FEATURES.map((f) => ({
     path: `/features/${f.slug}`,
     label: f.title,
