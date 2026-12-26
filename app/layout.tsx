@@ -94,7 +94,7 @@ const organizationJsonLd = {
   },
   sameAs: [
     "https://www.linkedin.com/company/fovesttahrmssolution/",
-    "https://www.youtube.com/channel/UCw8feE-iKyZfvWC5JUnWO9A",
+    "https://www.youtube.com/@fovestta",
     "https://www.facebook.com/profile.php?id=61594400934190",
     "https://www.instagram.com/fovestta_hrms_solution",
   ],

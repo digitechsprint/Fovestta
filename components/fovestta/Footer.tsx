@@ -122,7 +122,7 @@ export function Footer() {
           
           <div className="flex items-center gap-4">
             <SocialLink href="https://www.linkedin.com/company/fovesttahrmssolution/" icon={Linkedin} />
-            <SocialLink href="https://www.youtube.com/channel/UCw8feE-iKyZfvWC5JUnWO9A" icon={Youtube} />
+            <SocialLink href="https://www.youtube.com/@fovestta" icon={Youtube} />
             <SocialLink href="https://www.facebook.com/profile.php?id=61594400934190" icon={Facebook} />
             <SocialLink href="https://www.instagram.com/fovestta_hrms_solution?stkn=dXM4ZTJrd25jbnMw" icon={Instagram} />
           </div>
