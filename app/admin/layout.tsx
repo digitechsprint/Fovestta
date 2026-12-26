@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutDashboard, Calendar, MessageSquare, Search, LogOut, ClipboardList } from "lucide-react";
+import { LayoutDashboard, Calendar, MessageSquare, Search, LogOut, ClipboardList, FileText } from "lucide-react";
 import { adminLogout } from "@/lib/admin/actions";
 
 const navItems = [
@@ -7,6 +7,7 @@ const navItems = [
   { href: "/admin/demo-requests", label: "Demo Requests", icon: Calendar },
   { href: "/admin/support-tickets", label: "Support Tickets", icon: MessageSquare },
   { href: "/admin/checklist-leads", label: "Checklist Leads", icon: ClipboardList },
+  { href: "/admin/blog", label: "Blog", icon: FileText },
   { href: "/admin/seo", label: "SEO", icon: Search },
 ];
 

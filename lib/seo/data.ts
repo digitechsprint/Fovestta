@@ -81,18 +81,24 @@ const getCachedOverrides = unstable_cache(
 const SITE_URL = "https://www.fovestta.com";
 const DEFAULT_OG_IMAGE = "/logo.png";
 
-/** Resolves a page's metadata: an admin-saved override if present, else the hardcoded default. */
-export async function getPageMetadata(path: string): Promise<Metadata> {
-  const fallback = SEO_PAGES.find((p) => p.path === path);
-  const title = fallback?.title ?? "Fovestta™";
-  const description = fallback?.description ?? "";
+/**
+ * Resolves a page's metadata: an admin-saved SEO override if present, else the
+ * caller's fallback (used by admin-managed blog posts), else the hardcoded default.
+ */
+export async function getPageMetadata(
+  path: string,
+  fallback?: { title: string; description: string; image?: string }
+): Promise<Metadata> {
+  const staticDefault = SEO_PAGES.find((p) => p.path === path);
+  const title = fallback?.title || staticDefault?.title || "Fovestta™";
+  const description = fallback?.description || staticDefault?.description || "";
 
   const overrides = await getCachedOverrides();
   const override = overrides[path];
 
   const resolvedTitle = override?.title || title;
   const resolvedDescription = override?.description || description;
-  const image = override?.og_image_url || DEFAULT_OG_IMAGE;
+  const image = override?.og_image_url || fallback?.image || DEFAULT_OG_IMAGE;
   const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;
 
   return {

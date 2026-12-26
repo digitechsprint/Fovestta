@@ -257,3 +257,35 @@ export const articlesData: Record<string, ArticleData> = {
 export function getArticle(slug: string): ArticleData | undefined {
   return articlesData[slug];
 }
+
+/** Listing-card details for the built-in posts above (excerpt and the smaller card image). */
+export const articleCards: Record<string, { excerpt: string; cardImage: string }> = {
+  "top-10-hr-trends-2026-india": {
+    excerpt: "Discover the major shifts in the Indian HR landscape driven by AI, hybrid work evolution, and new labor regulations.",
+    cardImage: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=400&fit=crop&q=80",
+  },
+  "reduce-payroll-processing-time-80": {
+    excerpt: "Learn how to automate attendance, investment declarations, and statutory calculations to transform your payroll operations.",
+    cardImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=400&fit=crop&q=80",
+  },
+  "dpdp-act-hr-guide": {
+    excerpt: "A comprehensive guide for HR departments to navigate India's new Digital Personal Data Protection regulations.",
+    cardImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=400&fit=crop&q=80",
+  },
+  "india-labour-codes-2025-explained": {
+    excerpt: "The four Labour Codes are now in force, consolidating 29 laws. Here's what actually changed and what HR needs to do.",
+    cardImage: "/compliance_engine.webp",
+  },
+  "posh-act-compliance-guide": {
+    excerpt: "Beyond the Internal Committee: the full checklist for POSH Act compliance and the penalties for getting it wrong.",
+    cardImage: "/support_human_connection_1777973130573.webp",
+  },
+  "professional-tax-state-guide": {
+    excerpt: "PT rules, slabs, and even collection frequency vary by state. Here's how to get it right across a multi-state workforce.",
+    cardImage: "/smart_payroll.webp",
+  },
+  "epf-withdrawal-rules-2026": {
+    excerpt: "EPFO simplified withdrawal categories and eligibility rules under the new EPF Scheme, 2026. Here's what's different.",
+    cardImage: "/analytics_reports.webp",
+  },
+};

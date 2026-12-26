@@ -75,3 +75,29 @@ create index if not exists checklist_leads_created_at_idx on checklist_leads (cr
 
 -- If you ran an earlier version of this schema before checklist_leads existed,
 -- the table/index creation above is safe to re-run (all guarded with "if not exists").
+
+-- Blog posts managed from /admin/blog. Prefixed "fovestta_" because this
+-- Supabase project is shared with other sites (Mysticz already has "articles").
+create table if not exists fovestta_blog_posts (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  title text not null,
+  excerpt text,
+  category text,
+  author text,
+  author_role text,
+  read_time text,
+  cover_image_url text,
+  content text not null default '',
+  status text not null default 'draft' check (status in ('draft', 'published')),
+  published_at timestamptz,
+  seo_title text,
+  seo_description text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table fovestta_blog_posts enable row level security;
+
+create index if not exists fovestta_blog_posts_status_idx on fovestta_blog_posts (status);
+create index if not exists fovestta_blog_posts_published_at_idx on fovestta_blog_posts (published_at desc);

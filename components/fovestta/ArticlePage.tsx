@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowLeft, Clock, User, Calendar, Share2, Bookmark, Check, Twitter, Send, ArrowRight } from "lucide-react";
 import { PremiumBackground } from "./PremiumBackground";
-import { articlesData } from "@/lib/blog-data";
+import type { BlogPost } from "@/lib/blog/data";
+import { canOptimize } from "@/lib/blog/image";
 
 const FloatingShape = ({ className, delay = 0 }: { className: string, delay?: number }) => (
   <motion.div
@@ -26,9 +26,7 @@ const FloatingShape = ({ className, delay = 0 }: { className: string, delay?: nu
   />
 );
 
-export function ArticlePage() {
-  const { slug } = useParams<{ slug: string }>();
-  const article = slug ? articlesData[slug] : null;
+export function ArticlePage({ article }: { article: BlogPost }) {
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -41,8 +39,8 @@ export function ArticlePage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: article?.title,
-          text: article?.title,
+          title: article.title,
+          text: article.title,
           url: window.location.href,
         });
       } catch (err) {
@@ -60,26 +58,14 @@ export function ArticlePage() {
   };
 
   const shareToTwitter = () => {
-    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article?.title || "")}&url=${encodeURIComponent(window.location.href)}`;
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title || "")}&url=${encodeURIComponent(window.location.href)}`;
     window.open(url, "_blank");
   };
 
   const shareToWhatsApp = () => {
-    const url = `https://wa.me/?text=${encodeURIComponent((article?.title || "") + " " + window.location.href)}`;
+    const url = `https://wa.me/?text=${encodeURIComponent((article.title || "") + " " + window.location.href)}`;
     window.open(url, "_blank");
   };
-
-  if (!article) {
-    return (
-      <div className="min-h-screen bg-[#fafbfe] pt-32 pb-20 flex flex-col items-center justify-center text-center px-6">
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">Article Not Found</h1>
-        <p className="text-gray-600 mb-8">The article you are looking for does not exist or has been moved.</p>
-        <Link href="/" className="px-8 py-3.5 bg-[#8B5CF6] text-white font-bold rounded-xl hover:bg-[#7C3AED] transition-colors">
-          Back to Home
-        </Link>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-[#fafbfe] pt-28 pb-20 relative overflow-hidden">
@@ -125,19 +111,21 @@ export function ArticlePage() {
           <div className="flex items-center justify-center gap-12 border-y border-gray-200 py-6">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-gradient-to-br from-[#6B46FF] to-[#3B82F6] rounded-full flex items-center justify-center text-white font-bold text-lg shadow-md">
-                {article.author.charAt(0)}
+                {article.author.charAt(0).toUpperCase()}
               </div>
               <div>
                 <h4 className="text-gray-900 font-bold text-[16px]">{article.author}</h4>
-                <p className="text-gray-500 text-[14px]">{article.role}</p>
+                {article.role && <p className="text-gray-500 text-[14px]">{article.role}</p>}
               </div>
             </div>
             
             <div className="flex items-center gap-6">
+              {article.readTime && (
               <div className="hidden sm:flex items-center gap-2 text-gray-500 text-sm font-medium">
                 <Clock className="w-4 h-4" />
                 {article.readTime}
               </div>
+              )}
               <div className="flex items-center gap-3 border-l border-gray-200 pl-6 relative">
                 <div className="relative">
                   <button 
@@ -185,6 +173,7 @@ export function ArticlePage() {
         </motion.div>
 
         {/* Hero Image with 3D Depth */}
+        {article.image && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95, rotateX: 5 }}
           animate={{ opacity: 1, scale: 1, rotateX: 0 }}
@@ -202,9 +191,11 @@ export function ArticlePage() {
             priority
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="w-full h-auto max-h-[600px] object-cover transition-transform duration-1000 group-hover:scale-105"
+            unoptimized={!canOptimize(article.image)}
             style={{ transform: "translateZ(-10px)" }}
           />
         </motion.div>
+        )}
 
         {/* Article Body */}
         <div className="max-w-3xl mx-auto">
