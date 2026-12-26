@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+/** YouTube ID of the official Fovestta product demo video. */
+export const DEMO_VIDEO_ID = "D9B5ElLH50Y";
+
 interface LoopingVideoProps {
   youtubeId: string;
   title?: string;

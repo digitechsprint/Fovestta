@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { BarChart3, Users, MapPin, CalendarCheck, Check } from "lucide-react";
 import { LazyImage } from "./LazyImage";
-import { LoopingVideo } from "./LoopingVideo";
+import { LoopingVideo, DEMO_VIDEO_ID } from "./LoopingVideo";
 import { PremiumBackground } from "./PremiumBackground";
 
 const showcaseItems = [
@@ -77,7 +77,7 @@ export function DashboardShowcase() {
             <div className="absolute -inset-8 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-[50px] blur-3xl"></div>
             <div className="relative">
               <LoopingVideo
-                youtubeId="D9B5ElLH50Y"
+                youtubeId={DEMO_VIDEO_ID}
                 title="Live Dashboard Demo"
                 description="See how Fovestta transforms HR data into actionable insights"
               />

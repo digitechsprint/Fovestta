@@ -1,12 +1,30 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Play, ArrowUpRight } from "lucide-react";
+import { Play, ArrowUpRight, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { DashboardUI } from "./DashboardUI";
+import { DEMO_VIDEO_ID } from "./LoopingVideo";
 
 export function PremiumHero() {
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  useEffect(() => {
+    if (!demoOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDemoOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [demoOpen]);
+
   return (
     <section className="relative min-h-screen w-full flex flex-col overflow-hidden bg-[#fafbfe] pt-28 pb-10 px-4 lg:px-8">
       {/* Background Layer: Blurred office image + purple/blue gradient overlay */}
@@ -72,12 +90,12 @@ export function PremiumHero() {
                 <ArrowUpRight className="w-5 h-5" />
               </Link>
 
-              <Link href="/request-demo" className="flex items-center gap-3 px-8 py-4 bg-white border border-gray-200 text-gray-900 text-[16px] font-bold rounded-full shadow-md hover:bg-gray-50 transition-all duration-300 text-center">
+              <button type="button" onClick={() => setDemoOpen(true)} className="flex items-center gap-3 px-8 py-4 bg-white border border-gray-200 text-gray-900 text-[16px] font-bold rounded-full shadow-md hover:bg-gray-50 transition-all duration-300 text-center">
                 <div className="w-6 h-6 flex items-center justify-center border-2 border-gray-900 rounded-full">
                   <Play className="w-3 h-3 fill-gray-900" />
                 </div>
                 Watch Demo
-              </Link>
+              </button>
             </div>
 
             {/* Trust Line */}
@@ -122,6 +140,36 @@ export function PremiumHero() {
           </div>
         </motion.div>
       </div>
+
+      {demoOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Fovestta product demo video"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          onClick={() => setDemoOpen(false)}
+        >
+          <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setDemoOpen(false)}
+              aria-label="Close demo video"
+              className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-2xl">
+              <iframe
+                className="w-full h-full"
+                src={`https://www.youtube.com/embed/${DEMO_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}
+                title="Fovestta Product Demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

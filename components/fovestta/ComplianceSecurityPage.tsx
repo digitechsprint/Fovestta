@@ -261,7 +261,7 @@ export function ComplianceSecurityPage() {
                   },
                   {
                     title: "Fovestta™ Compliance Officer",
-                    desc: "Email: compliance@fovestta.com\nPhone: +91-XXX-XXXX-XXXX",
+                    desc: "Email: info@fovestta.com\nPhone: +91-95993-42525\nAddress: 111, F-Block, Sector 8, Noida, U.P.-201301",
                     bg: "bg-purple-50",
                     border: "border-purple-100"
                   }

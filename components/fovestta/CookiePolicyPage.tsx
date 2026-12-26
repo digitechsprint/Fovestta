@@ -230,7 +230,12 @@ export function CookiePolicyPage() {
               </h2>
               <div className="p-5 rounded-3xl bg-gradient-to-br from-[#F5F3FF] to-[#EFF6FF] border border-blue-100 shadow-inner">
                 <p className="text-gray-800 mb-4 font-medium text-lg">
-                  Questions about our cookie policy? Contact: <a href="mailto:privacy@fovestta.com" className="text-[#6B46FF] hover:underline font-bold">privacy@fovestta.com</a>
+                  Questions about our cookie policy? Contact: <a href="mailto:info@fovestta.com" className="text-[#6B46FF] hover:underline font-bold">info@fovestta.com</a>
+                </p>
+                <p className="text-gray-700 mb-4">
+                  Phone: <a href="tel:+919599342525" className="text-[#6B46FF] hover:underline font-bold">+91-95993-42525</a>
+                  <br />
+                  Address: 111, F-Block, Sector 8, Noida, U.P.-201301
                 </p>
                 <p className="text-gray-600 m-0">
                   We may update this policy periodically. Check back regularly for changes.

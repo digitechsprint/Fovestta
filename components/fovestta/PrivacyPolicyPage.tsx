@@ -304,15 +304,15 @@ export function PrivacyPolicyPage() {
                   <div className="grid sm:grid-cols-3 gap-4">
                     <div className="bg-white/60 p-3 rounded-xl border border-white">
                       <p className="text-sm text-gray-500 uppercase font-bold mb-1 m-0">Email</p>
-                      <p className="font-medium text-gray-900 m-0">privacy@fovestta.com</p>
+                      <a href="mailto:info@fovestta.com" className="font-medium text-gray-900 m-0 hover:text-[#6B46FF] break-all">info@fovestta.com</a>
                     </div>
                     <div className="bg-white/60 p-3 rounded-xl border border-white">
                       <p className="text-sm text-gray-500 uppercase font-bold mb-1 m-0">Phone</p>
-                      <p className="font-medium text-gray-900 m-0">+91-XXX-XXXX-XXXX</p>
+                      <a href="tel:+919599342525" className="font-medium text-gray-900 m-0 hover:text-[#6B46FF]">+91-95993-42525</a>
                     </div>
                     <div className="bg-white/60 p-3 rounded-xl border border-white">
                       <p className="text-sm text-gray-500 uppercase font-bold mb-1 m-0">Address</p>
-                      <p className="font-medium text-gray-900 m-0">Fovestta, India</p>
+                      <p className="font-medium text-gray-900 m-0">111, F-Block, Sector 8, Noida, U.P.-201301</p>
                     </div>
                   </div>
                 </div>

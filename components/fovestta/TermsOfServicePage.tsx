@@ -268,10 +268,15 @@ export function TermsOfServicePage() {
                   <p className="text-gray-600 mb-0 text-lg">
                     For questions about these terms, please contact us.
                   </p>
+                  <p className="text-gray-600 mt-3 mb-0">
+                    Phone: <a href="tel:+919599342525" className="font-semibold text-gray-900 hover:text-[#6B46FF]">+91-95993-42525</a>
+                    <br />
+                    Address: 111, F-Block, Sector 8, Noida, U.P.-201301
+                  </p>
                 </div>
-                <a href="mailto:legal@fovestta.com" className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gray-900 text-white font-bold hover:bg-[#6B46FF] transition-colors shadow-xl shrink-0">
+                <a href="mailto:info@fovestta.com" className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gray-900 text-white font-bold hover:bg-[#6B46FF] transition-colors shadow-xl shrink-0">
                   <Mail className="w-5 h-5" />
-                  legal@fovestta.com
+                  info@fovestta.com
                 </a>
               </div>
 
